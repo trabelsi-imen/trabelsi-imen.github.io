@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=4f1c6a25-a8a7-4487-b8a7-b0ee4843cadc
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imen Trabelsi · Analyse intelligente des signaux biomédicaux temporels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A2A31;          /* deep petrol (hero) */
+    --ink-2:#0E3A44;
+    --teal:#1C7C8C;
+    --teal-deep:#14606E;
+    --signal:#5EE0D0;       /* clinical-monitor mint */
+    --amber:#EE8B4E;        /* human / care accent */
+    --amber-soft:#F6C9A6;
+    --bg:#F4F7F6;           /* cool off-white */
+    --card:#FFFFFF;
+    --text:#16262B;
+    --muted:#5B6E73;
+    --muted-2:#89999D;
+    --line:#DCE6E4;
+    --line-soft:#E9F0EE;
+
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'IBM Plex Sans',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+
+    --wrap:1080px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  ::selection{background:var(--signal);color:var(--ink)}
+
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";width:24px;height:1px;background:var(--teal);opacity:.6;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    background:var(--ink);
+    color:#EAF4F2;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .hero canvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+    opacity:.9;
+  }
+  .hero::after{ /* vignette to keep text legible */
+    content:"";position:absolute;inset:0;z-index:1;
+    background:radial-gradient(120% 90% at 15% 30%, rgba(10,42,49,.35) 0%, rgba(10,42,49,.82) 60%, rgba(10,42,49,.94) 100%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    padding:118px 28px 88px;
+    max-width:var(--wrap);
+    margin:0 auto;
+  }
+  .hero .eyebrow{color:var(--signal)}
+  .hero .eyebrow::before{background:var(--signal)}
+
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(46px,8.5vw,92px);
+    line-height:.98;
+    letter-spacing:-.02em;
+    margin:22px 0 0;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--signal);
+    font-weight:300;
+  }
+  .hero .thesis{
+    font-family:var(--serif);
+    font-weight:300;
+    font-size:clamp(18px,2.4vw,25px);
+    line-height:1.4;
+    color:#CFE6E2;
+    max-width:640px;
+    margin:26px 0 0;
+  }
+  .affil{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.03em;
+    color:#8FB6B2;
+    margin-top:30px;
+    line-height:1.9;
+  }
+  .affil b{color:#CFE6E2;font-weight:500}
+
+  .metrics{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    margin-top:44px;
+    border-top:1px solid rgba(94,224,208,.22);
+    padding-top:26px;
+  }
+  .metric{
+    padding-right:40px;
+    margin-right:40px;
+    border-right:1px solid rgba(94,224,208,.16);
+  }
+  .metric:last-child{border-right:none;margin-right:0;padding-right:0}
+  .metric .n{
+    font-family:var(--serif);
+    font-size:40px;
+    font-weight:400;
+    color:#fff;
+    line-height:1;
+  }
+  .metric .l{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:#7FA9A5;
+    margin-top:9px;
+  }
+
+  /* ============ SECTION SHELL ============ */
+  section{padding:92px 0}
+  .sec-head{margin-bottom:52px;max-width:720px}
+  .sec-head h2{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(30px,4.4vw,44px);
+    line-height:1.08;
+    letter-spacing:-.015em;
+    margin-top:18px;
+  }
+  .sec-head p{
+    color:var(--muted);
+    font-size:17px;
+    margin-top:16px;
+    max-width:640px;
+  }
+
+  /* ============ TRAJECTORY / AXES ============ */
+  .axes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .axis{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:30px 26px 34px;
+    position:relative;
+    overflow:hidden;
+  }
+  .axis .track{
+    position:absolute;top:0;left:0;right:0;height:4px;
+    background:var(--teal);
+  }
+  .axis:nth-child(1) .track{background:var(--teal-deep)}
+  .axis:nth-child(2) .track{background:var(--teal)}
+  .axis:nth-child(3) .track{background:var(--amber)}
+  .axis .yr{
+    font-family:var(--mono);font-size:12px;letter-spacing:.06em;
+    color:var(--muted-2);
+  }
+  .axis h3{
+    font-family:var(--serif);font-weight:500;font-size:23px;
+    margin:12px 0 4px;line-height:1.12;
+  }
+  .axis .sub{font-size:14px;color:var(--teal);font-weight:500;margin-bottom:14px}
+  .axis:nth-child(3) .sub{color:var(--amber)}
+  .axis p{font-size:15px;color:var(--muted);line-height:1.62}
+
+  /* ============ PROJECTS ============ */
+  .proj-band{background:var(--ink);color:#DCEEEA}
+  .proj-band .eyebrow{color:var(--signal)}
+  .proj-band .eyebrow::before{background:var(--signal)}
+  .proj-band h2{color:#fff}
+  .proj-band .sec-head p{color:#9FBFBB}
+
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .proj{
+    border:1px solid rgba(94,224,208,.2);
+    border-radius:3px;
+    padding:30px 28px 32px;
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0));
+    display:flex;flex-direction:column;
+  }
+  .proj.wide{grid-column:1 / -1}
+  .proj .tag{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--signal);display:inline-block;margin-bottom:16px;
+  }
+  .proj h3{
+    font-family:var(--serif);font-weight:400;font-size:27px;color:#fff;
+    line-height:1.06;margin-bottom:12px;letter-spacing:-.01em;
+  }
+  .proj p{color:#A9C6C2;font-size:15px;line-height:1.64}
+  .proj .facts{
+    display:flex;gap:26px;margin-top:22px;flex-wrap:wrap;
+    border-top:1px solid rgba(94,224,208,.15);padding-top:18px;
+  }
+  .proj .facts div{display:flex;flex-direction:column}
+  .proj .facts .fn{font-family:var(--serif);font-size:24px;color:var(--signal)}
+  .proj .facts .fl{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#7FA9A5;margin-top:4px}
+
+  /* ============ PROGRAM C1/C2/C3 ============ */
+  .prog{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--card)}
+  .prog .cell{padding:30px 26px;border-right:1px solid var(--line)}
+  .prog .cell:last-child{border-right:none}
+  .prog .code{font-family:var(--mono);font-size:13px;color:var(--amber);letter-spacing:.05em}
+  .prog .cell h4{font-family:var(--serif);font-weight:500;font-size:19px;margin:10px 0 8px}
+  .prog .cell p{font-size:14px;color:var(--muted);line-height:1.58}
+
+  /* ============ PUBLICATIONS ============ */
+  .pub-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+  .filter{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;
+    padding:8px 15px;border:1px solid var(--line);background:var(--card);
+    border-radius:100px;cursor:pointer;color:var(--muted);transition:all .18s ease;
+  }
+  .filter:hover{border-color:var(--teal);color:var(--teal)}
+  .filter[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .pub-group{margin-bottom:14px}
+  .pub-group > h3{
+    font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--muted-2);padding:20px 0 6px;border-bottom:1px solid var(--line);margin-bottom:4px;
+  }
+  .pub{
+    display:grid;grid-template-columns:64px 1fr;gap:20px;
+    padding:20px 0;border-bottom:1px solid var(--line-soft);
+    align-items:start;
+  }
+  .pub .yr{font-family:var(--mono);font-size:14px;color:var(--teal);padding-top:2px}
+  .pub .body .t{font-size:16px;font-weight:500;line-height:1.42;letter-spacing:-.005em}
+  .pub .body .a{font-size:13.5px;color:var(--muted);margin-top:5px}
+  .pub .body .a b{color:var(--text);font-weight:600}
+  .pub .body .v{
+    font-family:var(--mono);font-size:12.5px;color:var(--teal-deep);margin-top:8px;
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  }
+  .badge{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;
+    padding:2px 8px;border-radius:3px;background:var(--line-soft);color:var(--teal-deep);
+  }
+  .badge.if{background:#E5F5F1;color:var(--teal-deep)}
+  .badge.corr{background:#FCEBD9;color:#B15A1E}
+  .badge.enc{background:#EAEFF6;color:#3A5A8A}
+  .badge.soon{background:#F0ECF7;color:#6A4B94}
+
+  /* ============ TWO-COL (supervision / life) ============ */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .stack .item{padding:18px 0;border-bottom:1px solid var(--line-soft)}
+  .stack .item:first-child{padding-top:0}
+  .stack .item .nm{font-weight:600;font-size:15.5px}
+  .stack .item .nm .badge{margin-left:8px;vertical-align:middle}
+  .stack .item .de{font-size:14px;color:var(--muted);margin-top:3px}
+  .lead{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:22px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .pill{
+    font-family:var(--mono);font-size:12px;padding:6px 12px;border:1px solid var(--line);
+    border-radius:100px;color:var(--muted);
+  }
+
+  /* ============ CONTACT ============ */
+  .contact{background:var(--ink);color:#DCEEEA;padding:80px 0 70px}
+  .contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5vw,50px);color:#fff;line-height:1.05;letter-spacing:-.015em}
+  .contact .em{
+    font-family:var(--serif);font-style:italic;color:var(--signal);
+    display:inline-block;margin-top:22px;font-size:clamp(20px,3vw,30px);
+    text-decoration:none;border-bottom:1px solid rgba(94,224,208,.4);padding-bottom:3px;
+  }
+  .contact .links{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;font-family:var(--mono);font-size:13px;letter-spacing:.03em}
+  .contact .links a{color:#9FBFBB;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .18s}
+  .contact .links a:hover{color:var(--signal);border-color:var(--signal)}
+  .foot{font-family:var(--mono);font-size:11px;color:#5E827E;margin-top:48px;letter-spacing:.04em}
+
+  /* ============ RECHERCHE ACTUELLE (now) ============ */
+  .now{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .now .flag{
+    font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--amber);display:inline-flex;align-items:center;gap:10px;
+  }
+  .now .flag::before{content:"";width:24px;height:1px;background:var(--amber)}
+  .now h2{
+    font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,52px);
+    line-height:1.04;letter-spacing:-.02em;margin:18px 0 0;max-width:16ch;
+  }
+  .now-lead{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;margin-top:38px;align-items:start}
+  .now-lead .big{font-size:19px;line-height:1.68;color:var(--text)}
+  .now-lead .big strong{color:var(--teal-deep);font-weight:600}
+  .now-lead .side{
+    border-left:3px solid var(--amber);padding:6px 0 6px 22px;
+    font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.42;color:var(--muted);
+  }
+  .now-lead .side p + p{margin-top:16px;font-family:var(--sans);font-style:normal;font-size:15px;line-height:1.62}
+  .fronts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+  .front{background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:26px 24px 28px;position:relative}
+  .front .no{font-family:var(--mono);font-size:13px;color:var(--amber);letter-spacing:.05em}
+  .front h4{font-family:var(--serif);font-weight:500;font-size:19px;margin:10px 0 8px;line-height:1.14}
+  .front p{font-size:14.5px;color:var(--muted);line-height:1.6}
+  .now-strip{
+    display:flex;flex-wrap:wrap;gap:0;margin-top:44px;border-top:1px solid var(--line);padding-top:26px;
+  }
+  .now-strip .s{padding-right:38px;margin-right:38px;border-right:1px solid var(--line)}
+  .now-strip .s:last-child{border-right:none;margin-right:0;padding-right:0}
+  .now-strip .sn{font-family:var(--serif);font-size:21px;color:var(--teal-deep)}
+  .now-strip .sl{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);margin-top:5px}
+
+  /* ============ RESPONSIVE ============ */
+  @media(max-width:860px){
+    .axes,.prog,.fronts{grid-template-columns:1fr}
+    .now-lead{grid-template-columns:1fr;gap:30px}
+    .now-strip .s{padding-right:24px;margin-right:24px}
+    .projects{grid-template-columns:1fr}
+    .proj.wide{grid-column:auto}
+    .two{grid-template-columns:1fr;gap:44px}
+    .prog .cell{border-right:none;border-bottom:1px solid var(--line)}
+    .prog .cell:last-child{border-bottom:none}
+    section{padding:66px 0}
+    .hero-inner{padding:96px 24px 66px}
+    .metric{padding-right:26px;margin-right:26px}
+  }
+  @media(max-width:520px){
+    .pub{grid-template-columns:1fr;gap:6px}
+    .pub .yr{padding-top:0}
+    .metric{border-right:none;padding-right:0;margin-right:0;width:46%}
+    .metrics{gap:22px 0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <canvas id="signal" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <span class="eyebrow">Chercheuse · Traitement du signal &amp; apprentissage automatique</span>
+    <h1>Imen Trabelsi</h1>
+    <p class="thesis">Du <em>signal brut</em> à la décision clinique : analyse automatisée des signaux biomédicaux temporels, de la voix au mouvement de l'enfant.</p>
+    <div class="affil">
+      <b>Unité R2P2</b> · UVSQ / EPHE / AP-HP<br>
+      Docteure en traitement du signal &amp; apprentissage automatique<br>
+      <b>Habilitée à diriger des recherches (HDR)</b> · Section CNU 27 (Informatique)
+    </div>
+  </div>
+</header>
+
+<!-- ===================== RECHERCHE ACTUELLE ===================== -->
+<section class="now" id="actuel">
+  <div class="wrap" style="padding-top:92px;padding-bottom:92px">
+    <span class="flag">Recherche actuelle · Au cœur de mon travail</span>
+    <h2>Lire le mouvement du nourrisson pour agir au plus tôt.</h2>
+
+    <div class="now-lead">
+      <div class="big">
+        <p>Mes travaux actuels portent sur l'<strong>analyse automatisée du mouvement spontané du nourrisson</strong>, à partir de simples vidéos, pour repérer les signes précoces de troubles neurodéveloppementaux, à un âge où une prise en charge modifie durablement la trajectoire de l'enfant.</p>
+        <p style="margin-top:18px">L'enjeu scientifique est exigeant : le geste du bébé est bref et intermittent, l'annotation clinique est rare et coûteuse, et l'estimation de pose reste bruitée en conditions hospitalières réelles. Je traite donc la vision par ordinateur comme un <strong>capteur imparfait</strong>, dont il faut extraire des dynamiques temporelles fines, puis des biomarqueurs quantitatifs que le clinicien peut lire et exploiter.</p>
+      </div>
+      <div class="side">
+        <p>« De la vidéo brute à l'aide à la décision. »</p>
+        <p>Ce programme se construit au contact du terrain, au sein de l'unité R2P2 (UVSQ / EPHE / AP-HP) et à l'hôpital, sur des cohortes réelles, pour que la méthode serve, concrètement, l'évaluation de l'enfant.</p>
+      </div>
+    </div>
+
+    <div class="fronts">
+      <div class="front">
+        <span class="no">Chantier 01</span>
+        <h4>Représentation robuste du mouvement</h4>
+        <p>Fusionner squelette et signaux denses pour rester fiable malgré 35 à 40 % de détections de pose manquantes en conditions réelles.</p>
+      </div>
+      <div class="front">
+        <span class="no">Chantier 02</span>
+        <h4>Dynamiques temporelles continues</h4>
+        <p>Modéliser des gestes courts noyés dans de longues phases immobiles, à plusieurs échelles de temps et selon l'âge de l'enfant.</p>
+      </div>
+      <div class="front">
+        <span class="no">Chantier 03</span>
+        <h4>Apprentissage faiblement supervisé</h4>
+        <p>Partir d'une seule étiquette clinique globale pour produire une carte de saillance qui montre au médecin où et quand regarder.</p>
+      </div>
+    </div>
+
+    <div class="now-strip">
+      <div class="s"><div class="sn">AI-MOTHER</div><div class="sl">Projet phare · Fonds AXA</div></div>
+      <div class="s"><div class="sn">AP-HP</div><div class="sl">Cohortes cliniques réelles</div></div>
+      <div class="s"><div class="sn">2026</div><div class="sl">Survey de référence, IEEE Comp. Intelligence Mag.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRAJECTORY ===================== -->
+<section id="recherche">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Trajectoire scientifique</span>
+      <h2>Un même geste méthodologique, trois mondes de signaux.</h2>
+      <p>Reconnaître des motifs dans des signaux temporels bruités, puis les traduire en informations interprétables. Ce fil conducteur relie la parole, le mouvement humain et, aujourd'hui, la médecine pédiatrique numérique.</p>
+    </div>
+    <div class="axes">
+      <div class="axis">
+        <span class="track"></span>
+        <div class="yr">2011-2018</div>
+        <h3>Parole &amp; émotions</h3>
+        <div class="sub">Signaux acoustiques</div>
+        <p>Reconnaissance des émotions et du locuteur, modèles génératifs et discriminatifs, fusion de paramètres. Les fondations : traiter un signal temporel bruité en faible régime d'annotations.</p>
+      </div>
+      <div class="axis">
+        <span class="track"></span>
+        <div class="yr">2019-2022</div>
+        <h3>Mouvement humain</h3>
+        <div class="sub">Signaux de mouvement</div>
+        <p>Régulation posturale, segmentation de signaux par clustering à régularisation TV, analyse de patterns cinématiques. Le passage du son au geste, avec des méthodes de segmentation originales.</p>
+      </div>
+      <div class="axis">
+        <span class="track"></span>
+        <div class="yr">depuis 2022</div>
+        <h3>Pédiatrie numérique</h3>
+        <div class="sub">Signaux vidéo &amp; cliniques</div>
+        <p>Analyse vidéo du mouvement infantile pour le dépistage précoce des troubles neurodéveloppementaux. Vision par ordinateur, biomarqueurs quantitatifs interprétables, déploiement hospitalier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJECTS ===================== -->
+<section class="proj-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Projets de recherche</span>
+      <h2>De l'algorithme au chevet du nouveau-né.</h2>
+      <p>Des protocoles d'acquisition conçus avec les cliniciens, des cohortes prospectives, et des outils déployés en contexte hospitalier réel.</p>
+    </div>
+    <div class="projects">
+      <div class="proj wide">
+        <span class="tag">Projet phare · Fonds AXA pour le progrès humain</span>
+        <h3>AI-MOTHER</h3>
+        <p>Analyse vidéo du mouvement spontané du nourrisson pour le dépistage précoce des troubles neurodéveloppementaux. Représentations hybrides du mouvement, estimation de pose traitée comme un capteur bruité, extraction de biomarqueurs cliniquement interprétables : de la vidéo brute à l'aide à la décision.</p>
+        <div class="facts">
+          <div><span class="fn">0 à 5 ans</span><span class="fl">Fenêtre de dépistage</span></div>
+          <div><span class="fn">AP-HP</span><span class="fl">Ancrage clinique</span></div>
+          <div><span class="fn">Vision</span><span class="fl">Pose · modèles vidéo profonds</span></div>
+        </div>
+      </div>
+      <div class="proj">
+        <span class="tag">Étude clinique · Poissy-Saint-Germain</span>
+        <h3>VIRGINIA</h3>
+        <p>Thermographie infrarouge comme adjuvant objectif et sans contact à l'évaluation néonatale : analyse de l'évolution des profils thermiques durant les dix premières minutes de vie, corrélée au score d'Apgar. Étude prospective, auteure principale et correspondante.</p>
+        <div class="facts">
+          <div><span class="fn">223</span><span class="fl">Nouveau-nés</span></div>
+          <div><span class="fn">10 min</span><span class="fl">Fenêtre post-partum</span></div>
+        </div>
+      </div>
+      <div class="proj">
+        <span class="tag">Programme émergent</span>
+        <h3>RESPIRE</h3>
+        <p>Monitorage respiratoire non-invasif par vision : cohérence de phase, descripteurs géométriques du cycle respiratoire, détection de transitions vers des états pathologiques (bronchiolite, pneumonie). Extension multimodale de l'analyse du mouvement.</p>
+        <div class="facts">
+          <div><span class="fn">Sans contact</span><span class="fl">Acquisition vidéo</span></div>
+          <div><span class="fn">Temps réel</span><span class="fl">Visée clinique</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PUBLICATIONS ===================== -->
+<section id="publications" style="background:linear-gradient(180deg,#EEF3F1,var(--bg));">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Production scientifique</span>
+      <h2>Publications</h2>
+      <p>Une évolution thématique cohérente, de la reconnaissance de la parole vers l'analyse du mouvement et ses applications médicales. Les publications issues d'encadrements sont signalées ; l'astérisque marque le rôle d'auteure correspondante.</p>
+    </div>
+
+    <div class="pub-controls" role="group" aria-label="Filtrer les publications">
+      <button class="filter" data-f="all" aria-pressed="true">Tout</button>
+      <button class="filter" data-f="journal" aria-pressed="false">Revues</button>
+      <button class="filter" data-f="conf" aria-pressed="false">Conférences</button>
+      <button class="filter" data-f="patent" aria-pressed="false">Brevet</button>
+    </div>
+
+    <!-- JOURNALS -->
+    <div class="pub-group" data-g="journal">
+      <h3>Articles de revue à comité de lecture</h3>
+
+      <div class="pub" data-t="journal">
+        <div class="yr">2026</div>
+        <div class="body">
+          <div class="t">A Decade of Progress in Video-Based Infant Movement Assessment: A Comprehensive Survey of Methods, Applications and Clinical Integration</div>
+          <div class="a"><b>Trabelsi, I.</b>, Diop, S., Jouen, F., Bergounioux, J.</div>
+          <div class="v">IEEE Computational Intelligence Magazine <span class="badge if">IF 11.9</span><span class="badge soon">À paraître</span><span class="badge enc">Encadrement</span></div>
+        </div>
+      </div>
+
+      <div class="pub" data-t="journal">
+        <div class="yr">2025</div>
+        <div class="body">
+          <div class="t">Newborn clinical condition assessment using infrared thermography: correlation with the Apgar score in a prospective cohort study</div>
+          <div class="a">Letouzey, M., Diop, S., Kengoum, C.E.P., Rousseau, A., Quibel, T., Berveiller, P., Boileau, P., Jouen, F., <b>Trabelsi, I.</b>, Bergounioux, J.</div>
+          <div class="v">Frontiers in Pediatrics, 13, 1636667 <span class="badge corr">Auteure correspondante</span></div>
+        </div>
+      </div>
+
+      <div class="pub" data-t="journal">
+        <div class="yr">2025</div>
+        <div class="body">
+          <div class="t">Postural regulation and signal segmentation using clustering with TV regularization approach</div>
+          <div class="a"><b>Trabelsi, I.</b>, Hérault, R., Baillet, H., Thouvarecq, R., Seifert, L., Gasso, G.</div>
+          <div class="v">Biomedical Signal Processing and Control, 99, 106808 <span class="badge if">IF 5.0</span></div>
+        </div>
+      </div>
+
+      <div class="pub" data-t="journal">
+        <div class="yr">2025</div>
+        <div class="body">
+          <div class="t">Fine-Tuned YOLO Model for Monitoring Children Across Medical Scenes Based on a Large-Scale Real-World Dataset for Children Detection</div>
+          <div class="a">Diop, S., Jouen, F., Bergounioux, J., <b>Trabelsi, I.</b></div>
+          <div class="v">IEEE Access <span class="badge enc">Encadrement</span></div>
+        </div>
+      </div>
+
+      <div class="pub" data-t="journal">
+        <div class="yr">2024</div>
+        <div class="body">
+          <div class="t">Towards Improved Infantile Spasm Detection using Fine-tuned Kinetics</div>
+          <div class="a">Diop, S., Essid, N., Jouen, F., Bergounioux, J., <b>Trabelsi, I.</b></div>
+          <div class="v">IEEE Transactions on Neural Systems and Rehabilitation Engineering <span class="badge if">IF 4.9</span><span class="badge enc">Encadrement</span></div>
+        </div>
+      </div>
+
+      <div class="pub" data-t="journal">
+        <div class="yr">2024</div>
+        <div class="body">
+          <div class="t">YOLO-CDD: A Specialized Child Detection Model for Medical Applications</div>
+          <div class="a">Diop, S., Essid, N., Jouen, F., Bergounioux, J., <b>Trabelsi, I.</b></div>
+          <div class="v">Complex &amp; Intelligent Systems <span class="badge if">IF 4.9</span><span class="badge enc">Encadrement</span></div>
+        </div>
+      </div>
+
+      <div class="pub" data-t="journal">
+        <div class="yr">2022</div>
+        <div class="body">
+          <div class="t">Identifying patterns in trunk/head/elbow changes of riders and non-riders</div>
+          <div class="a"><b>Trabelsi, I.</b>, Hérault, R., Baillet, H., Thouvarecq, R., Seifert, L., Gasso, G.</div>
+          <div class="v">Computers in Biology and Medicine <span class="badge if">IF 7.7</span></div>
+        </div>
+      </div>
+
+      <div class="pub" data-t="journal">
+        <div class="yr">2022</div>
+        <div class="body">
+          <div class="t">Training Universal Background Models with Restricted Data for Speech Emotion Recognition</div>
+          <div class="a"><b>Trabelsi, I.</b>, Perotto, F.S., Malik, U.</div>
+          <div class="v">Journal of Ambient Intelligence and Humanized Computing <span class="badge if">IF 4.5</span></div>
+        </div>
+      </div>
+
+      <div class="pub" data-t="journal">
+        <div class="yr">2021</div>
+        <div class="body">
+          <div class="t">Deciding when to quit the gambler's ruin game with unknown probabilities</div>
+          <div class="a">Perotto, F.S., <b>Trabelsi, I.</b>, Combettes, S., Camps, V., Verstaevel, N.</div>
+          <div class="v">International Journal of Approximate Reasoning <span class="badge if">IF 3.8</span></div>
+        </div>
+      </div>
+
+      <div class="pub" data-t="journal">
+        <div class="yr">2018</div>
+        <div class="body">
+          <div class="t">Evaluation of Influence of Arousal-Valence Primitives on Speech Emotion Recognition</div>
+          <div class="a"><b>Trabelsi, I.</b>, Ben Ayed, D., Ellouze, N.</div>
+          <div class="v">The International Arab Journal of Information Technology</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONFERENCES -->
+    <div class="pub-group" data-g="conf">
+      <h3>Communications en conférences internationales</h3>
+
+      <div class="pub" data-t="conf">
+        <div class="yr">2022</div>
+        <div class="body">
+          <div class="t">Sensor-based Activity Recognition using Deep Learning: A Comparative Study</div>
+          <div class="a">Youssef, ..., <b>Trabelsi, I.</b> et al.</div>
+          <div class="v">MOCO 2022 (Movement &amp; Computing), Chicago</div>
+        </div>
+      </div>
+
+      <div class="pub" data-t="conf">
+        <div class="yr">2016</div>
+        <div class="body">
+          <div class="t">Automatic Emotion Recognition using Generative and Discriminative Classifiers</div>
+          <div class="a"><b>Trabelsi, I.</b>, Amami, R., Ellouze, N.</div>
+          <div class="v">IEEE ATSIP 2016</div>
+        </div>
+      </div>
+
+      <div class="pub" data-t="conf">
+        <div class="yr">2016</div>
+        <div class="body">
+          <div class="t">Possibilistic SVM for Automatic Phoneme Recognition</div>
+          <div class="a">Amami, R., <b>Trabelsi, I.</b>, Ellouze, N.</div>
+          <div class="v">IEEE ATSIP 2016</div>
+        </div>
+      </div>
+
+      <div class="pub" data-t="conf">
+        <div class="yr">2016</div>
+        <div class="body">
+          <div class="t">Dynamic sequence-based learning approaches on emotion recognition</div>
+          <div class="a"><b>Trabelsi, I.</b>, Bouhlel, M.S.</div>
+          <div class="v">ACECS 2016</div>
+        </div>
+      </div>
+
+      <div class="pub" data-t="conf">
+        <div class="yr">2012</div>
+        <div class="body">
+          <div class="t">On the use of different feature extraction methods for linear and non-linear kernels</div>
+          <div class="a"><b>Trabelsi, I.</b>, Ben Ayed, D.</div>
+          <div class="v">IEEE SETIT 2012</div>
+        </div>
+      </div>
+
+      <div class="pub" data-t="conf">
+        <div class="yr">2011</div>
+        <div class="body">
+          <div class="t">Stratégies de fusion de paramètres pour l'identification du locuteur en mode indépendant du texte : application au corpus NTIMIT</div>
+          <div class="a"><b>Trabelsi, I.</b>, Ben Ayed, D.</div>
+          <div class="v">TAIMA 2011</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PATENT -->
+    <div class="pub-group" data-g="patent">
+      <h3>Brevet d'invention</h3>
+      <div class="pub" data-t="patent">
+        <div class="yr">2015</div>
+        <div class="body">
+          <div class="t">Système de reconnaissance automatique des émotions des locuteurs parlant le dialecte tunisien</div>
+          <div class="a"><b>Trabelsi, I.</b>, Bouhlel, M.S.</div>
+          <div class="v">Brevet n° TN/2015/00577</div>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted-2);font-family:var(--mono);margin-top:22px">Liste sélective — 21 articles de revue et 7 communications au total. Profil complet sur Google Scholar.</p>
+  </div>
+</section>
+
+<!-- ===================== SUPERVISION & LIFE ===================== -->
+<section id="rayonnement">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <span class="eyebrow">Encadrement doctoral</span>
+        <h2 style="font-family:var(--serif);font-weight:400;font-size:32px;margin:16px 0 26px;letter-spacing:-.01em">Former celles et ceux qui prendront la suite.</h2>
+        <div class="stack">
+          <div class="item">
+            <div class="nm">Samuel Diop <span class="badge enc">Thèse soutenue</span></div>
+            <div class="de">Détection vidéo des spasmes infantiles. Publications IEEE TNSRE (Q1) et IEEE Access.</div>
+          </div>
+          <div class="item">
+            <div class="nm">Philippe Rambaud</div>
+            <div class="de">Analyse vidéographique de l'activité motrice infantile (SEDFormer), Paris-Saclay.</div>
+          </div>
+          <div class="item">
+            <div class="nm">Romain Guignon <span class="badge soon">En cours</span></div>
+            <div class="de">Monitorage respiratoire par vision (volet RESPIRE).</div>
+          </div>
+          <div class="item">
+            <div class="nm">Quentin Billy <span class="badge soon">En cours</span></div>
+            <div class="de">Modélisation du mouvement infantile.</div>
+          </div>
+          <div class="item">
+            <div class="nm">Lilia Kermas <span class="badge soon">En cours</span></div>
+            <div class="de">Du master UVSQ à la thèse : apprentissage faiblement supervisé (axe C3).</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class="eyebrow">Enseignement &amp; vie scientifique</span>
+        <div class="stack" style="margin-top:26px">
+          <div class="item">
+            <div class="nm">Enseignement</div>
+            <div class="de">2 250 h. Tunisie (Sfax), puis France (INSA Rouen, UVSQ, Paris-Saclay).</div>
+          </div>
+          <div class="item">
+            <div class="nm">Matières</div>
+            <div class="de">Traitement du signal, apprentissage automatique, vision par ordinateur.</div>
+          </div>
+          <div class="item">
+            <div class="nm">Évaluation (reviewer)</div>
+            <div class="de">Revues internationales en IA et traitement du signal.</div>
+          </div>
+          <div class="item">
+            <div class="nm">Organisation</div>
+            <div class="de">Conférence IEEE SETIT (Tunisie).</div>
+          </div>
+          <div class="item">
+            <div class="nm">Éditrice invitée</div>
+            <div class="de">Numéro spécial Springer, émotion dans la parole.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<footer class="contact">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--signal)">Collaborer</span>
+    <h2>Ouverte aux collaborations en IA pour la santé de l'enfant.</h2>
+    <a class="em" href="mailto:trabelsi.imen1@gmail.com">trabelsi.imen1@gmail.com</a>
+    <div class="links">
+      <a href="#actuel">Recherche actuelle</a>
+      <a href="#publications">Publications</a>
+      <a href="mailto:trabelsi.imen1@gmail.com">Me contacter</a>
+    </div>
+    <div class="foot">Imen Trabelsi · Unité R2P2 (UVSQ / EPHE / AP-HP)</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- Signature: clinical-monitor signal that morphs across three "eras" ---------- */
+(function(){
+  var canvas = document.getElementById('signal');
+  if(!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W, H, dpr;
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // pseudo-random but stable spikes for the "movement" segment
+  function hash(n){ var x = Math.sin(n*127.1)*43758.5453; return x - Math.floor(x); }
+
+  function sample(x, t){
+    // x in [0,1] across width. Three regimes blended: acoustic -> motion -> video keypoints
+    var seg = x*3;
+    var v = 0;
+    // acoustic: dense high-freq oscillation, amplitude-modulated (voice)
+    var a = Math.sin(x*70 + t*1.6) * (0.35 + 0.35*Math.sin(x*9 + t*0.7));
+    // motion: intermittent bursts with quiet plateaus (posture/movement)
+    var phase = (x*11 + t*0.5);
+    var burst = Math.pow(Math.max(0, Math.sin(phase)), 6);
+    var m = (hash(Math.floor(x*40)+Math.floor(t*0.6)) - 0.5) * burst * 2.2;
+    // video keypoints: slow, smooth interpolated trace
+    var k = Math.sin(x*6 + t*0.9)*0.55 + Math.sin(x*2.3 - t*0.5)*0.3;
+
+    if(seg < 1){ var w=seg; v = a*(1-w) + m*w*0.4 + a*w*0.2; }
+    else if(seg < 2){ var w=seg-1; v = m*(1-w*0.3) + k*w*0.5; }
+    else { var w=seg-2; v = m*(1-w) + k*w; }
+    return v;
+  }
+
+  var t = 0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var midY = H*0.52;
+    var amp = Math.min(H*0.22, 130);
+    var steps = Math.max(160, Math.floor(W/3));
+
+    // faint baseline grid ticks
+    ctx.strokeStyle = 'rgba(94,224,208,0.06)';
+    ctx.lineWidth = 1;
+    for(var gx=0; gx<W; gx+=64){
+      ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,H); ctx.stroke();
+    }
+
+    // main signal — glow pass then crisp pass
+    function trace(width, color, glow){
+      ctx.beginPath();
+      for(var i=0;i<=steps;i++){
+        var x = i/steps;
+        var y = midY - sample(x, t)*amp;
+        var px = x*W;
+        if(i===0) ctx.moveTo(px,y); else ctx.lineTo(px,y);
+      }
+      ctx.lineWidth = width;
+      ctx.strokeStyle = color;
+      ctx.lineJoin='round'; ctx.lineCap='round';
+      if(glow){ ctx.shadowColor='rgba(94,224,208,0.55)'; ctx.shadowBlur=18; }
+      else { ctx.shadowBlur=0; }
+      ctx.stroke();
+      ctx.shadowBlur=0;
+    }
+    trace(6, 'rgba(94,224,208,0.10)', true);
+    trace(1.6, 'rgba(94,224,208,0.85)', false);
+
+    // leading scan dot
+    var lx = 1.0, ly = midY - sample(1.0,t)*amp;
+    ctx.beginPath(); ctx.arc(W-2, ly, 3, 0, Math.PI*2);
+    ctx.fillStyle = '#5EE0D0'; ctx.shadowColor='rgba(94,224,208,0.8)'; ctx.shadowBlur=12; ctx.fill(); ctx.shadowBlur=0;
+
+    if(!reduce){ t += 0.02; requestAnimationFrame(draw); }
+  }
+  if(reduce){ t = 4.2; draw(); } else { draw(); }
+})();
+
+/* ---------- Publication filter ---------- */
+(function(){
+  var buttons = document.querySelectorAll('.filter');
+  var pubs = document.querySelectorAll('.pub[data-t]');
+  var groups = document.querySelectorAll('.pub-group');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.getAttribute('data-f');
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed', b===btn ? 'true':'false'); });
+      pubs.forEach(function(p){
+        p.style.display = (f==='all' || p.getAttribute('data-t')===f) ? '' : 'none';
+      });
+      groups.forEach(function(g){
+        if(f==='all'){ g.style.display=''; return; }
+        g.style.display = (g.getAttribute('data-g')===f) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
